@@ -355,54 +355,54 @@ body {
     repeating-linear-gradient(135deg, rgba(255, 45, 138, 0.07) 0 12px, transparent 12px 24px),
     linear-gradient(160deg, #ffffff, #fff0f7);
 
-  /* 筐体: 黒いパネルにピンクの縁と白いフチ */
+  /* 筐体: 白いパネルにピンクの縁 */
   --panel-border: 3px solid var(--pink);
   --panel-radius: 14px;
-  --panel-bg: linear-gradient(180deg, #1c1a1f, #0f0e11);
+  --panel-bg: linear-gradient(180deg, #ffffff, #fbf6fa);
   --panel-shadow:
-    0 0 0 4px #ffffff,
-    0 0 0 6px rgba(255, 45, 138, 0.35),
-    0 12px 28px rgba(255, 45, 138, 0.3);
+    0 0 0 4px rgba(255, 255, 255, 0.9),
+    0 0 0 6px rgba(255, 45, 138, 0.3),
+    0 12px 28px rgba(255, 45, 138, 0.25);
 
   /* つまみ */
   --vol-l: var(--vw-cyan);
   --vol-l-dim: rgba(54, 220, 235, 0.35);
   --vol-r: var(--pink);
   --vol-r-dim: rgba(255, 45, 138, 0.35);
-  --knob-body: radial-gradient(circle at 35% 30%, #4a4650 0%, #222026 45%, #0b0a0d 100%);
+  --knob-body: radial-gradient(circle at 35% 30%, #ffffff 0%, #fbeef5 50%, #efc9dc 100%);
 
   /* BT: 白いキーキャップ、押すとシアンに光る */
   --bt-radius: 10px;
   --bt-top: #ffffff;
-  --bt-bottom: #e4e1ea;
-  --bt-edge: #9e98a8;
-  --bt-base: #3a3540;
+  --bt-bottom: #ebe8f0;
+  --bt-edge: #c4bccd;
+  --bt-base: #d3cadb;
   --bt-on-top: #ffffff;
-  --bt-on-bottom: #c9f8ff;
+  --bt-on-bottom: #8eeefa;
   --bt-on-edge: var(--vw-cyan);
   --bt-glow: rgba(54, 220, 235, 0.85);
-  --bt-count-on: var(--vw-cyan);
+  --bt-count-on: #0aa8bb;
 
-  /* FX: 深いピンク、押すとホットピンクに光る */
+  /* FX: 淡いピンク、押すとホットピンクに光る */
   --fx-radius: 8px;
-  --fx-top: #5a1238;
-  --fx-bottom: #330a20;
-  --fx-edge: var(--pink-deep);
-  --fx-base: #1a0510;
+  --fx-top: #ffe6f1;
+  --fx-bottom: #ffc4de;
+  --fx-edge: #ff8fc0;
+  --fx-base: #f3a3c7;
   --fx-on-top: #ff9cc8;
   --fx-on-bottom: var(--pink);
   --fx-on-edge: var(--pink);
   --fx-glow: rgba(255, 45, 138, 0.85);
-  --fx-count-on: #ff7ab5;
+  --fx-count-on: var(--pink);
 
-  /* デジタル表示: 黒い窓にピンクの縁 */
-  --readout-bg: #0c0b0e;
-  --readout-border: 1px solid rgba(255, 45, 138, 0.6);
-  --readout-radius: 6px;
-  --readout-outer-shadow: none;
-  --readout-text: #ffffff;
-  --readout-label: #ff6aa9;
-  --readout-glow: rgba(255, 45, 138, 0.6);
+  /* デジタル表示: 淡いピンクの窓にピンクの縁と文字 */
+  --readout-bg: #fff4f9;
+  --readout-border: 2px solid #ff9ac6;
+  --readout-radius: 8px;
+  --readout-outer-shadow: 0 2px 0 #ffd3e6;
+  --readout-text: #e0156f;
+  --readout-label: #ff5a9f;
+  --readout-glow: rgba(255, 45, 138, 0.25);
 }
 
 /* パネル上端のピンク×白の斜めストライプ */
@@ -425,6 +425,47 @@ body {
   letter-spacing: 0.24em;
   clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
   box-shadow: inset -4px 0 0 var(--vw-lime);
+}
+
+/* 白いパネルの上では影を軽くし、BT がパネルに埋もれないよう縁を残す */
+[data-theme='vw'] .bt-off {
+  box-shadow:
+    inset 0 2px 0 #ffffff,
+    inset 0 -5px 0 rgba(120, 90, 140, 0.08),
+    0 4px 0 var(--bt-base),
+    0 7px 12px rgba(120, 90, 140, 0.25);
+}
+
+/* 明るい窓とつまみに合わせて、黒い内側の影を淡いピンクの影に替える */
+[data-theme='vw'] .total,
+[data-theme='vw'] .count {
+  box-shadow: inset 0 1px 4px rgba(255, 45, 138, 0.15), var(--readout-outer-shadow);
+}
+
+[data-theme='vw'] .vol-knob {
+  background:
+    repeating-conic-gradient(rgba(255, 45, 138, 0.06) 0deg 6deg, rgba(255, 255, 255, 0.4) 6deg 12deg),
+    var(--knob-body);
+  box-shadow:
+    inset 0 2px 3px #ffffff,
+    inset 0 -5px 10px rgba(200, 60, 130, 0.2),
+    0 2px 6px rgba(200, 60, 130, 0.2);
+}
+
+[data-theme='vw'] .fx-off {
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 4px 0 var(--fx-base),
+    0 7px 12px rgba(200, 60, 130, 0.22);
+}
+
+/* 白地で読めるよう、つまみのラベルは濃い色にする */
+[data-theme='vw'] .vol-l .vol-label {
+  color: #0d9fb0;
+}
+
+[data-theme='vw'] .vol-r .vol-label {
+  color: var(--pink-deep);
 }
 
 /* 切り替えボタンは白地の上に置くので、黒いピルにする */
