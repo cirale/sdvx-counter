@@ -21,6 +21,7 @@ export const PREFERRED_GAMEPAD_ID = 'F2 eAcloud';
 export const THEMES = [
   { id: 'eg', label: 'EG' },
   { id: 'vw', label: 'VW' },
+  { id: 'simple', label: 'SIMPLE' },
 ];
 export const DEFAULT_THEME = 'eg';
 

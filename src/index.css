@@ -336,7 +336,8 @@ body {
 }
 
 /* 合計のラベルを黒いプレートの見出し風にする */
-:root:not([data-theme='vw']) .total-label {
+:root:not([data-theme]) .total-label,
+:root[data-theme='eg'] .total-label {
   text-shadow: 0 0 6px rgba(70, 236, 255, 0.7);
 }
 
@@ -471,4 +472,119 @@ body {
 /* 切り替えボタンは白地の上に置くので、黒いピルにする */
 [data-theme='vw'] .theme-option.is-active {
   border-color: var(--pink);
+}
+
+/* =====================================================================
+   テーマ: SIMPLE
+   黒一色の背景にフラットな灰色のボタン、押すと白く光るだけの最小限のデザイン
+   ===================================================================== */
+
+:root[data-theme='simple'] {
+  --page-bg: #000000;
+  --digits: 'Helvetica Neue', Arial, sans-serif;
+
+  /* 筐体: 枠も背景もなし */
+  --panel-border: none;
+  --panel-radius: 0;
+  --panel-bg: transparent;
+  --panel-shadow: none;
+
+  /* つまみ: 灰色の細い輪に白い針 */
+  --vol-l: #ffffff;
+  --vol-l-dim: #ffffff;
+  --vol-r: #ffffff;
+  --vol-r-dim: #ffffff;
+  --knob-body: #000000;
+
+  /* BT / FX: フラットな灰色、押すと白 */
+  --bt-radius: 2px;
+  --bt-top: #6e6e6e;
+  --bt-bottom: #6e6e6e;
+  --bt-edge: #6e6e6e;
+  --bt-base: transparent;
+  --bt-on-top: #ffffff;
+  --bt-on-bottom: #ffffff;
+  --bt-on-edge: #ffffff;
+  --bt-glow: rgba(255, 255, 255, 0.6);
+  --bt-count-on: #ffffff;
+
+  --fx-radius: 2px;
+  --fx-top: #4a4a4a;
+  --fx-bottom: #4a4a4a;
+  --fx-edge: #4a4a4a;
+  --fx-base: transparent;
+  --fx-on-top: #ffffff;
+  --fx-on-bottom: #ffffff;
+  --fx-on-edge: #ffffff;
+  --fx-glow: rgba(255, 255, 255, 0.6);
+  --fx-count-on: #ffffff;
+
+  /* 数字: 枠なしの白い太字 */
+  --readout-bg: transparent;
+  --readout-border: none;
+  --readout-radius: 0;
+  --readout-outer-shadow: none;
+  --readout-text: #ffffff;
+  --readout-label: #9a9a9a;
+  --readout-glow: transparent;
+}
+
+/* 立体感をなくし、押したときは沈み込まずに白く光らせる */
+[data-theme='simple'] .bt,
+[data-theme='simple'] .fx {
+  box-shadow: none;
+  transform: none;
+}
+
+[data-theme='simple'] .bt-on,
+[data-theme='simple'] .fx-on {
+  box-shadow: 0 0 12px var(--bt-glow), 0 0 28px rgba(255, 255, 255, 0.3);
+}
+
+[data-theme='simple'] .vol-ring {
+  padding: 3px;
+  background: #8a8a8a;
+  box-shadow: none;
+}
+
+[data-theme='simple'] .vol-active .vol-ring {
+  background: #ffffff;
+  box-shadow: none;
+}
+
+[data-theme='simple'] .vol-knob {
+  background: #000000;
+  box-shadow: none;
+}
+
+[data-theme='simple'] .vol-indicator {
+  box-shadow: none;
+}
+
+[data-theme='simple'] .vol-label {
+  color: #9a9a9a;
+}
+
+[data-theme='simple'] .total,
+[data-theme='simple'] .count {
+  box-shadow: none;
+  font-weight: 700;
+}
+
+[data-theme='simple'] .total-value {
+  font-weight: 700;
+  font-size: 32px;
+  text-shadow: none;
+}
+
+[data-theme='simple'] .count {
+  font-size: 15px;
+}
+
+[data-theme='simple'] .key-on .count {
+  text-shadow: none;
+}
+
+[data-theme='simple'] .theme-option {
+  border: 1px solid #444444;
 }
