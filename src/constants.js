@@ -1,0 +1,24 @@
+// コントローラ(FAUCE TWO / F2 eAcloud)のボタン・アナログ軸の割り当て
+
+export const BUTTONS = [
+  { key: 'BT_A', label: 'BT-A', type: 'BT', index: 1 },
+  { key: 'BT_B', label: 'BT-B', type: 'BT', index: 2 },
+  { key: 'BT_C', label: 'BT-C', type: 'BT', index: 3 },
+  { key: 'BT_D', label: 'BT-D', type: 'BT', index: 4 },
+  { key: 'FX_L', label: 'FX-L', type: 'FX', index: 5 },
+  { key: 'FX_R', label: 'FX-R', type: 'FX', index: 6 },
+];
+
+export const BT_BUTTONS = BUTTONS.filter((b) => b.type === 'BT');
+export const FX_BUTTONS = BUTTONS.filter((b) => b.type === 'FX');
+
+export const AXES = {
+  VOL_L: 0,
+  VOL_R: 1,
+};
+
+// 優先して使用するコントローラのID(部分一致)
+export const PREFERRED_GAMEPAD_ID = 'F2 eAcloud';
+
+// ポーリング間隔 (120Hz)
+export const POLL_INTERVAL_MS = 1000 / 120;
