@@ -20,7 +20,7 @@ export const PREFERRED_GAMEPAD_ID = 'F2 eAcloud';
 // 見た目のテーマ (index.css の [data-theme] と対応)
 export const THEMES = [
   { id: 'classic', label: 'CLASSIC' },
-  { id: 'neon', label: 'NEON' },
+  { id: 'pop', label: 'POP' },
 ];
 export const DEFAULT_THEME = 'classic';
 

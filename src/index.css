@@ -295,122 +295,134 @@ body {
 }
 
 /* =====================================================================
-   テーマ: NEON
-   鮮やかなシアン・パープル・マゼンタ・イエローのグラデーションを使ったポップな配色
+   テーマ: POP
+   白〜淡い水色を基調に、水色・パープル・ピンクのパステル寄りの虹色をアクセントにした明るい配色
    ===================================================================== */
 
-:root[data-theme='neon'] {
+:root[data-theme='pop'] {
   --page-bg:
-    radial-gradient(80% 60% at 15% 0%, #3d1173 0%, transparent 60%),
-    radial-gradient(70% 60% at 100% 100%, #0b4272 0%, transparent 60%),
-    #120826;
+    radial-gradient(70% 55% at 10% 0%, #ffffff 0%, transparent 70%),
+    radial-gradient(60% 50% at 100% 100%, #ffe3f4 0%, transparent 70%),
+    linear-gradient(160deg, #e6f7ff, #f3efff);
 
-  --vivid: linear-gradient(90deg, #2ee8ff, #8a6bff 35%, #ff4fd8 65%, #ffe45c);
+  --rainbow: linear-gradient(90deg, #4fd8ff, #8f9bff 30%, #c48cff 50%, #ff8fd1 70%, #ffd36b);
+  --navy: #1f2a5c;
 
-  --vol-l: #2ee8ff;
-  --vol-l-dim: rgba(46, 232, 255, 0.35);
-  --vol-r: #ff4fd8;
-  --vol-r-dim: rgba(255, 79, 216, 0.35);
+  --vol-l: #2bbcf0;
+  --vol-l-dim: rgba(43, 188, 240, 0.35);
+  --vol-r: #ff5fb4;
+  --vol-r-dim: rgba(255, 95, 180, 0.35);
 
-  --bt-glow: #4ff3ff;
-  --fx-glow: #ff5fd6;
+  --bt-glow: #5fd6ff;
+  --fx-glow: #ff6fbf;
 
-  --readout-bg: #0d0620;
-  --readout-edge: #3a2366;
-  --readout-text: #ffffff;
-  --readout-label: #b9a6ff;
+  --readout-bg: #ffffff;
+  --readout-edge: #cfd8f2;
+  --readout-text: var(--navy);
+  --readout-label: #6872a0;
 }
 
-/* 筐体: 半透明の紫パネルにグラデーションの縁取り */
-[data-theme='neon'] .panel {
+/* 筐体: 半透明の白いパネルに虹色の縁取り */
+[data-theme='pop'] .panel {
   border: 3px solid transparent;
   border-radius: 28px;
   background:
-    linear-gradient(180deg, rgba(46, 20, 96, 0.94), rgba(18, 8, 40, 0.96)) padding-box,
-    var(--vivid) border-box;
+    linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(240, 246, 255, 0.88)) padding-box,
+    var(--rainbow) border-box;
   box-shadow:
-    0 0 18px rgba(255, 79, 216, 0.35),
-    0 0 40px rgba(46, 232, 255, 0.22),
-    0 12px 32px rgba(0, 0, 0, 0.6);
+    0 0 0 6px rgba(255, 255, 255, 0.45),
+    0 10px 30px rgba(110, 130, 200, 0.28);
 }
 
-/* つまみ: 白っぽい本体に、左右の色からパープルへ流れるリング */
-[data-theme='neon'] .vol-ring {
-  background: conic-gradient(from 0deg, var(--c), #8a6bff, var(--c), #8a6bff, var(--c));
+/* つまみ: 白い本体に水色 / ピンクのリング */
+[data-theme='pop'] .vol-ring {
+  background: conic-gradient(from 0deg, var(--c), var(--c-dim), var(--c), var(--c-dim), var(--c));
+  box-shadow: 0 2px 6px rgba(110, 130, 200, 0.3);
 }
 
-[data-theme='neon'] .vol-knob {
+[data-theme='pop'] .vol-active .vol-ring {
+  box-shadow: 0 0 10px var(--c), 0 0 22px var(--c);
+}
+
+[data-theme='pop'] .vol-knob {
   background:
-    repeating-conic-gradient(rgba(90, 60, 200, 0.08) 0deg 6deg, rgba(255, 255, 255, 0.1) 6deg 12deg),
-    radial-gradient(circle at 35% 30%, #ffffff 0%, #ddd6ff 45%, #8e84cc 100%);
+    repeating-conic-gradient(rgba(31, 42, 92, 0.05) 0deg 6deg, rgba(255, 255, 255, 0.2) 6deg 12deg),
+    radial-gradient(circle at 35% 30%, #ffffff 0%, #f1f4fb 50%, #c9d1e6 100%);
   box-shadow:
-    inset 0 2px 3px rgba(255, 255, 255, 0.8),
-    inset 0 -5px 10px rgba(60, 30, 140, 0.45);
+    inset 0 2px 3px #ffffff,
+    inset 0 -4px 8px rgba(31, 42, 92, 0.18);
 }
 
-/* 合計: グラデーションの縁取りと文字 */
-[data-theme='neon'] .total {
+/* 合計: 白い窓に虹色の縁取り、濃紺の文字 */
+[data-theme='pop'] .total {
   border: 2px solid transparent;
   border-radius: 12px;
   background:
     linear-gradient(var(--readout-bg), var(--readout-bg)) padding-box,
-    var(--vivid) border-box;
+    var(--rainbow) border-box;
+  box-shadow: 0 2px 8px rgba(110, 130, 200, 0.2);
 }
 
-[data-theme='neon'] .total-value {
-  background: var(--vivid);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+[data-theme='pop'] .total-value {
+  color: var(--navy);
   text-shadow: none;
-  filter: drop-shadow(0 0 6px rgba(255, 79, 216, 0.55));
 }
 
-/* BT: 白〜ラベンダーのキーキャップ、押すとシアンに光る */
-[data-theme='neon'] .bt {
-  border-color: #b9b2ff;
+/* BT: 白いキーキャップ、押すと水色に光る */
+[data-theme='pop'] .bt {
+  border-color: #c9d2ea;
   border-radius: 12px;
-  background: linear-gradient(180deg, #ffffff, #d8d3ff);
+  background: linear-gradient(180deg, #ffffff, #eef2fa);
   box-shadow:
     inset 0 2px 0 #ffffff,
-    inset 0 -5px 0 rgba(90, 60, 200, 0.18),
-    0 4px 0 #5a3fb0,
-    0 7px 14px rgba(0, 0, 0, 0.5);
+    inset 0 -5px 0 rgba(31, 42, 92, 0.06),
+    0 4px 0 #b8c2de,
+    0 7px 12px rgba(110, 130, 200, 0.3);
 }
 
-[data-theme='neon'] .bt-on {
-  background: linear-gradient(180deg, #ffffff, #8ff7ff);
+[data-theme='pop'] .bt-on {
+  background: linear-gradient(180deg, #e9fbff, #8be3ff);
+  border-color: #6fd3f7;
   box-shadow:
-    inset 0 0 12px rgba(79, 243, 255, 0.9),
-    0 1px 0 #5a3fb0,
-    0 0 16px var(--bt-glow),
-    0 0 34px var(--bt-glow);
+    inset 0 0 10px rgba(255, 255, 255, 0.9),
+    0 1px 0 #b8c2de,
+    0 0 14px var(--bt-glow),
+    0 0 30px var(--bt-glow);
 }
 
-/* FX: 深いマゼンタ、押すとピンクに光る */
-[data-theme='neon'] .fx {
-  border-color: #b0379a;
+/* FX: 淡いピンク、押すと濃いピンクに光る */
+[data-theme='pop'] .fx {
+  border-color: #f2b8d8;
   border-radius: 10px;
-  background: linear-gradient(180deg, #5e1a56, #33102f);
+  background: linear-gradient(180deg, #fff0f8, #ffd6ec);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.2),
-    0 4px 0 #1d0820,
-    0 7px 12px rgba(0, 0, 0, 0.55);
+    inset 0 1px 0 #ffffff,
+    0 4px 0 #e8a9cc,
+    0 7px 12px rgba(200, 110, 160, 0.25);
 }
 
-[data-theme='neon'] .fx-on {
-  background: linear-gradient(180deg, #ffc2ef, #ff4fd8);
+[data-theme='pop'] .fx-on {
+  background: linear-gradient(180deg, #ff9fd2, #ff4fa8);
+  border-color: #ff4fa8;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.6),
-    0 1px 0 #1d0820,
-    0 0 16px var(--fx-glow),
-    0 0 34px var(--fx-glow);
+    0 1px 0 #e8a9cc,
+    0 0 14px var(--fx-glow),
+    0 0 30px var(--fx-glow);
 }
 
-[data-theme='neon'] .count {
+/* 打鍵数: 白い窓に濃紺の文字 */
+[data-theme='pop'] .count {
   border-radius: 6px;
+  box-shadow: inset 0 1px 3px rgba(31, 42, 92, 0.12);
 }
 
-[data-theme='neon'] .key-fx.key-on .count {
-  color: #ffc2ef;
+[data-theme='pop'] .key-bt.key-on .count {
+  color: #0a8fc4;
+  text-shadow: none;
+}
+
+[data-theme='pop'] .key-fx.key-on .count {
+  color: #e0368f;
+  text-shadow: none;
 }

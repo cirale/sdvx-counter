@@ -89,26 +89,26 @@ test('stops polling after unmount', () => {
   expect(vi.getTimerCount()).toBe(0);
 });
 
-test('uses the classic theme by default and switches to neon', () => {
+test('uses the classic theme by default and switches to pop', () => {
   render(<SDVX />);
   expect(document.documentElement.dataset.theme).toBe('classic');
   expect(screen.getByRole('button', { name: 'CLASSIC' })).toHaveAttribute('aria-pressed', 'true');
 
-  fireEvent.click(screen.getByRole('button', { name: 'NEON' }));
+  fireEvent.click(screen.getByRole('button', { name: 'POP' }));
 
-  expect(document.documentElement.dataset.theme).toBe('neon');
-  expect(screen.getByRole('button', { name: 'NEON' })).toHaveAttribute('aria-pressed', 'true');
-  expect(localStorage.getItem('sdvx-counter:theme')).toBe('neon');
+  expect(document.documentElement.dataset.theme).toBe('pop');
+  expect(screen.getByRole('button', { name: 'POP' })).toHaveAttribute('aria-pressed', 'true');
+  expect(localStorage.getItem('sdvx-counter:theme')).toBe('pop');
 });
 
 test('restores the saved theme', () => {
-  localStorage.setItem('sdvx-counter:theme', 'neon');
+  localStorage.setItem('sdvx-counter:theme', 'pop');
   render(<SDVX />);
-  expect(document.documentElement.dataset.theme).toBe('neon');
+  expect(document.documentElement.dataset.theme).toBe('pop');
 });
 
 test('?theme= in the URL takes priority over the saved theme', () => {
-  localStorage.setItem('sdvx-counter:theme', 'neon');
+  localStorage.setItem('sdvx-counter:theme', 'pop');
   window.history.replaceState(null, '', '/?theme=classic');
   render(<SDVX />);
   expect(document.documentElement.dataset.theme).toBe('classic');
