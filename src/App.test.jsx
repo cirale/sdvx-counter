@@ -1,5 +1,5 @@
 import { vi } from 'vitest';
-import { act, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import SDVX from './App';
 import { POLL_INTERVAL_MS } from './constants';
 
@@ -21,6 +21,9 @@ beforeEach(() => {
 afterEach(() => {
   vi.useRealTimers();
   delete navigator.getGamepads;
+  localStorage.clear();
+  delete document.documentElement.dataset.theme;
+  window.history.replaceState(null, '', '/');
 });
 
 const setPad = (pad) => {
@@ -84,4 +87,35 @@ test('stops polling after unmount', () => {
   const { unmount } = render(<SDVX />);
   unmount();
   expect(vi.getTimerCount()).toBe(0);
+});
+
+test('uses the classic theme by default and switches to neon', () => {
+  render(<SDVX />);
+  expect(document.documentElement.dataset.theme).toBe('classic');
+  expect(screen.getByRole('button', { name: 'CLASSIC' })).toHaveAttribute('aria-pressed', 'true');
+
+  fireEvent.click(screen.getByRole('button', { name: 'NEON' }));
+
+  expect(document.documentElement.dataset.theme).toBe('neon');
+  expect(screen.getByRole('button', { name: 'NEON' })).toHaveAttribute('aria-pressed', 'true');
+  expect(localStorage.getItem('sdvx-counter:theme')).toBe('neon');
+});
+
+test('restores the saved theme', () => {
+  localStorage.setItem('sdvx-counter:theme', 'neon');
+  render(<SDVX />);
+  expect(document.documentElement.dataset.theme).toBe('neon');
+});
+
+test('?theme= in the URL takes priority over the saved theme', () => {
+  localStorage.setItem('sdvx-counter:theme', 'neon');
+  window.history.replaceState(null, '', '/?theme=classic');
+  render(<SDVX />);
+  expect(document.documentElement.dataset.theme).toBe('classic');
+});
+
+test('ignores an unknown theme name', () => {
+  window.history.replaceState(null, '', '/?theme=unknown');
+  render(<SDVX />);
+  expect(document.documentElement.dataset.theme).toBe('classic');
 });

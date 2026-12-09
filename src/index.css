@@ -1,6 +1,6 @@
 :root {
   color-scheme: dark;
-  --bg: #07080d;
+  --page-bg: #07080d;
 
   /* 筐体パネル */
   --panel-top: #1e2231;
@@ -45,9 +45,10 @@
 }
 
 body {
+  min-height: 100vh;
   margin: 0;
   padding: 20px;
-  background: var(--bg);
+  background: var(--page-bg);
   color: var(--readout-text);
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -259,4 +260,157 @@ body {
 .key-fx.key-on .count {
   color: var(--fx-on-top);
   text-shadow: 0 0 6px var(--fx-glow);
+}
+
+/* ---------- テーマ切り替え ---------- */
+
+/* 配信画面で目立たないよう、普段は薄くしておきマウスを乗せたときだけはっきり表示する */
+.theme-switcher {
+  display: flex;
+  gap: 6px;
+  margin-top: 12px;
+  opacity: 0.35;
+  transition: opacity 0.2s;
+}
+
+.theme-switcher:hover,
+.theme-switcher:focus-within {
+  opacity: 1;
+}
+
+.theme-option {
+  padding: 4px 10px;
+  border: 1px solid var(--readout-edge);
+  border-radius: 999px;
+  background: var(--readout-bg);
+  color: var(--readout-label);
+  font: 600 10px/1.2 var(--digits);
+  letter-spacing: 0.12em;
+  cursor: pointer;
+}
+
+.theme-option.is-active {
+  border-color: var(--readout-label);
+  color: var(--readout-text);
+}
+
+/* =====================================================================
+   テーマ: NEON
+   鮮やかなシアン・パープル・マゼンタ・イエローのグラデーションを使ったポップな配色
+   ===================================================================== */
+
+:root[data-theme='neon'] {
+  --page-bg:
+    radial-gradient(80% 60% at 15% 0%, #3d1173 0%, transparent 60%),
+    radial-gradient(70% 60% at 100% 100%, #0b4272 0%, transparent 60%),
+    #120826;
+
+  --vivid: linear-gradient(90deg, #2ee8ff, #8a6bff 35%, #ff4fd8 65%, #ffe45c);
+
+  --vol-l: #2ee8ff;
+  --vol-l-dim: rgba(46, 232, 255, 0.35);
+  --vol-r: #ff4fd8;
+  --vol-r-dim: rgba(255, 79, 216, 0.35);
+
+  --bt-glow: #4ff3ff;
+  --fx-glow: #ff5fd6;
+
+  --readout-bg: #0d0620;
+  --readout-edge: #3a2366;
+  --readout-text: #ffffff;
+  --readout-label: #b9a6ff;
+}
+
+/* 筐体: 半透明の紫パネルにグラデーションの縁取り */
+[data-theme='neon'] .panel {
+  border: 3px solid transparent;
+  border-radius: 28px;
+  background:
+    linear-gradient(180deg, rgba(46, 20, 96, 0.94), rgba(18, 8, 40, 0.96)) padding-box,
+    var(--vivid) border-box;
+  box-shadow:
+    0 0 18px rgba(255, 79, 216, 0.35),
+    0 0 40px rgba(46, 232, 255, 0.22),
+    0 12px 32px rgba(0, 0, 0, 0.6);
+}
+
+/* つまみ: 白っぽい本体に、左右の色からパープルへ流れるリング */
+[data-theme='neon'] .vol-ring {
+  background: conic-gradient(from 0deg, var(--c), #8a6bff, var(--c), #8a6bff, var(--c));
+}
+
+[data-theme='neon'] .vol-knob {
+  background:
+    repeating-conic-gradient(rgba(90, 60, 200, 0.08) 0deg 6deg, rgba(255, 255, 255, 0.1) 6deg 12deg),
+    radial-gradient(circle at 35% 30%, #ffffff 0%, #ddd6ff 45%, #8e84cc 100%);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.8),
+    inset 0 -5px 10px rgba(60, 30, 140, 0.45);
+}
+
+/* 合計: グラデーションの縁取りと文字 */
+[data-theme='neon'] .total {
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background:
+    linear-gradient(var(--readout-bg), var(--readout-bg)) padding-box,
+    var(--vivid) border-box;
+}
+
+[data-theme='neon'] .total-value {
+  background: var(--vivid);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 0 6px rgba(255, 79, 216, 0.55));
+}
+
+/* BT: 白〜ラベンダーのキーキャップ、押すとシアンに光る */
+[data-theme='neon'] .bt {
+  border-color: #b9b2ff;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #ffffff, #d8d3ff);
+  box-shadow:
+    inset 0 2px 0 #ffffff,
+    inset 0 -5px 0 rgba(90, 60, 200, 0.18),
+    0 4px 0 #5a3fb0,
+    0 7px 14px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme='neon'] .bt-on {
+  background: linear-gradient(180deg, #ffffff, #8ff7ff);
+  box-shadow:
+    inset 0 0 12px rgba(79, 243, 255, 0.9),
+    0 1px 0 #5a3fb0,
+    0 0 16px var(--bt-glow),
+    0 0 34px var(--bt-glow);
+}
+
+/* FX: 深いマゼンタ、押すとピンクに光る */
+[data-theme='neon'] .fx {
+  border-color: #b0379a;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #5e1a56, #33102f);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 4px 0 #1d0820,
+    0 7px 12px rgba(0, 0, 0, 0.55);
+}
+
+[data-theme='neon'] .fx-on {
+  background: linear-gradient(180deg, #ffc2ef, #ff4fd8);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 1px 0 #1d0820,
+    0 0 16px var(--fx-glow),
+    0 0 34px var(--fx-glow);
+}
+
+[data-theme='neon'] .count {
+  border-radius: 6px;
+}
+
+[data-theme='neon'] .key-fx.key-on .count {
+  color: #ffc2ef;
 }

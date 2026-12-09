@@ -17,5 +17,12 @@ export const AXES = {
 // 優先して使用するコントローラのID(部分一致)
 export const PREFERRED_GAMEPAD_ID = 'F2 eAcloud';
 
+// 見た目のテーマ (index.css の [data-theme] と対応)
+export const THEMES = [
+  { id: 'classic', label: 'CLASSIC' },
+  { id: 'neon', label: 'NEON' },
+];
+export const DEFAULT_THEME = 'classic';
+
 // ポーリング間隔 (120Hz)
 export const POLL_INTERVAL_MS = 1000 / 120;
