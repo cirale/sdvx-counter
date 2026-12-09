@@ -1,32 +1,32 @@
 import Vol from './components/Vol';
 import Button from './components/Button';
-import { ButtonCounter, TotalCounter } from './components/Counter';
+import TotalCounter from './components/Counter';
 import useGamepad from './hooks/useGamepad';
-import { BT_BUTTONS, FX_BUTTONS } from './constants';
+import { BUTTONS } from './constants';
 
 function SDVX() {
   const { pressed, counts, total, axes } = useGamepad();
 
-  const renderButtons = (buttons) =>
-    buttons.map((b) => <Button key={b.key} pressed={pressed[b.key]} type={b.type} />);
-
-  const renderCounters = (buttons) =>
-    buttons.map((b) => <ButtonCounter key={b.key} count={counts[b.key]} type={b.type} />);
-
   return (
-    <>
-      <div className="row-vol row">
-        <Vol axes={axes.VOL_L} side="L" />
-        <Vol axes={axes.VOL_R} side="R" />
+    <div className="panel">
+      <div className="panel-top">
+        <Vol axes={axes.VOL_L} side="L" label="VOL-L" />
+        <TotalCounter count={total} />
+        <Vol axes={axes.VOL_R} side="R" label="VOL-R" />
       </div>
-      <div className="row-bt row">{renderButtons(BT_BUTTONS)}</div>
-      <div className="row-fx row">{renderButtons(FX_BUTTONS)}</div>
-      <div className="row-count-total row">
-        <TotalCounter label="Total" count={total} />
+      {/* BT は 1 行目に 4 つ、FX は 2 行目で BT 2 つ分の幅の中央に並ぶ */}
+      <div className="keys">
+        {BUTTONS.map((b) => (
+          <Button
+            key={b.key}
+            type={b.type}
+            label={b.label}
+            pressed={pressed[b.key]}
+            count={counts[b.key]}
+          />
+        ))}
       </div>
-      <div className="row-count-bt row">{renderCounters(BT_BUTTONS)}</div>
-      <div className="row-count-fx row">{renderCounters(FX_BUTTONS)}</div>
-    </>
+    </div>
   );
 }
 

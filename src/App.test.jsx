@@ -30,9 +30,12 @@ const setPad = (pad) => {
   });
 };
 
+const totalOf = (container) => container.querySelector('.total-value').textContent;
+
 test('renders total counter starting at zero', () => {
-  render(<SDVX />);
-  expect(screen.getByText('Total: 0')).toBeInTheDocument();
+  const { container } = render(<SDVX />);
+  expect(screen.getByText('TOTAL')).toBeInTheDocument();
+  expect(totalOf(container)).toBe('0');
 });
 
 test('counts a press only on the off -> on transition', () => {
@@ -46,8 +49,9 @@ test('counts a press only on the off -> on transition', () => {
   setPad(makePad([1, 4])); // BT-A と BT-D 同時押し
 
   expect(btCounts()).toEqual(['2', '0', '0', '1']);
-  expect(screen.getByText('Total: 3')).toBeInTheDocument();
+  expect(totalOf(container)).toBe('3');
   expect(container.querySelectorAll('.bt-on')).toHaveLength(2);
+  expect(container.querySelectorAll('.key-bt.key-on')).toHaveLength(2);
 });
 
 test('counts FX presses and reflects knob rotation', () => {
@@ -59,8 +63,21 @@ test('counts FX presses and reflects knob rotation', () => {
   expect(fxCounts).toEqual(['1', '1']);
   const rotation = (selector) =>
     parseFloat(container.querySelector(selector).style.transform.match(/rotate\(([-\d.]+)rad\)/)[1]);
-  expect(rotation('.vol-l')).toBeCloseTo(1.5 * Math.PI, 4);
-  expect(rotation('.vol-r')).toBeCloseTo(0, 4);
+  expect(rotation('.vol-l .vol-knob')).toBeCloseTo(1.5 * Math.PI, 4);
+  expect(rotation('.vol-r .vol-knob')).toBeCloseTo(0, 4);
+});
+
+test('knob glows while turning and fades out afterwards', () => {
+  const { container } = render(<SDVX />);
+
+  setPad(makePad([], [0.2, 0]));
+  expect(container.querySelector('.vol-l')).toHaveClass('vol-active');
+  expect(container.querySelector('.vol-r')).not.toHaveClass('vol-active');
+
+  act(() => {
+    vi.advanceTimersByTime(300);
+  });
+  expect(container.querySelector('.vol-l')).not.toHaveClass('vol-active');
 });
 
 test('stops polling after unmount', () => {

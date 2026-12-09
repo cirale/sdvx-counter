@@ -9,9 +9,6 @@ export const BUTTONS = [
   { key: 'FX_R', label: 'FX-R', type: 'FX', index: 6 },
 ];
 
-export const BT_BUTTONS = BUTTONS.filter((b) => b.type === 'BT');
-export const FX_BUTTONS = BUTTONS.filter((b) => b.type === 'FX');
-
 export const AXES = {
   VOL_L: 0,
   VOL_R: 1,
