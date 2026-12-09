@@ -22,6 +22,7 @@ export const THEMES = [
   { id: 'eg', label: 'EG' },
   { id: 'vw', label: 'VW' },
   { id: 'simple', label: 'SIMPLE' },
+  { id: 'simple-light', label: 'SIMPLE LIGHT' },
 ];
 export const DEFAULT_THEME = 'eg';
 

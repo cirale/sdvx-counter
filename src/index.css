@@ -475,12 +475,12 @@ body {
 }
 
 /* =====================================================================
-   テーマ: SIMPLE
-   黒一色の背景にフラットな灰色のボタン、押すと白く光るだけの最小限のデザイン
+   テーマ: SIMPLE / SIMPLE LIGHT
+   枠や立体感のないフラットなボタンと、枠なしの数字だけの最小限のデザイン
+   SIMPLE は黒地で押すと白く光り、SIMPLE LIGHT は白地で押すと黒くなる
    ===================================================================== */
 
-:root[data-theme='simple'] {
-  --page-bg: #000000;
+:root[data-theme^='simple'] {
   --digits: 'Helvetica Neue', Arial, sans-serif;
 
   /* 筐体: 枠も背景もなし */
@@ -489,102 +489,130 @@ body {
   --panel-bg: transparent;
   --panel-shadow: none;
 
-  /* つまみ: 灰色の細い輪に白い針 */
-  --vol-l: #ffffff;
-  --vol-l-dim: #ffffff;
-  --vol-r: #ffffff;
-  --vol-r-dim: #ffffff;
-  --knob-body: #000000;
-
-  /* BT / FX: フラットな灰色、押すと白 */
   --bt-radius: 2px;
-  --bt-top: #6e6e6e;
-  --bt-bottom: #6e6e6e;
-  --bt-edge: #6e6e6e;
   --bt-base: transparent;
-  --bt-on-top: #ffffff;
-  --bt-on-bottom: #ffffff;
-  --bt-on-edge: #ffffff;
-  --bt-glow: rgba(255, 255, 255, 0.6);
-  --bt-count-on: #ffffff;
-
   --fx-radius: 2px;
-  --fx-top: #4a4a4a;
-  --fx-bottom: #4a4a4a;
-  --fx-edge: #4a4a4a;
   --fx-base: transparent;
-  --fx-on-top: #ffffff;
-  --fx-on-bottom: #ffffff;
-  --fx-on-edge: #ffffff;
-  --fx-glow: rgba(255, 255, 255, 0.6);
-  --fx-count-on: #ffffff;
 
-  /* 数字: 枠なしの白い太字 */
   --readout-bg: transparent;
   --readout-border: none;
   --readout-radius: 0;
   --readout-outer-shadow: none;
-  --readout-text: #ffffff;
-  --readout-label: #9a9a9a;
   --readout-glow: transparent;
 }
 
-/* 立体感をなくし、押したときは沈み込まずに白く光らせる */
-[data-theme='simple'] .bt,
-[data-theme='simple'] .fx {
+/* SIMPLE: 黒地にフラットな灰色、押すと白く光る */
+:root[data-theme='simple'] {
+  --page-bg: #000000;
+  --simple-ink: #ffffff;
+  --simple-ring: #8a8a8a;
+  --simple-knob: #000000;
+  --simple-label: #9a9a9a;
+  --simple-switch-edge: #444444;
+  --simple-on-shadow: 0 0 12px rgba(255, 255, 255, 0.6), 0 0 28px rgba(255, 255, 255, 0.3);
+
+  --bt-top: #6e6e6e;
+  --fx-top: #4a4a4a;
+}
+
+/* SIMPLE LIGHT: 白地に淡い灰色、押すと黒くなる */
+:root[data-theme='simple-light'] {
+  --page-bg: #ffffff;
+  --simple-ink: #111111;
+  --simple-ring: #b5b5b5;
+  --simple-knob: #ffffff;
+  --simple-label: #777777;
+  --simple-switch-edge: #cccccc;
+  --simple-on-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+
+  --bt-top: #d6d6d6;
+  --fx-top: #bdbdbd;
+}
+
+/* 共通の色の割り当て */
+:root[data-theme^='simple'] {
+  --vol-l: var(--simple-ink);
+  --vol-l-dim: var(--simple-ink);
+  --vol-r: var(--simple-ink);
+  --vol-r-dim: var(--simple-ink);
+  --knob-body: var(--simple-knob);
+
+  --bt-bottom: var(--bt-top);
+  --bt-edge: var(--bt-top);
+  --bt-on-top: var(--simple-ink);
+  --bt-on-bottom: var(--simple-ink);
+  --bt-on-edge: var(--simple-ink);
+  --bt-glow: transparent;
+  --bt-count-on: var(--simple-ink);
+
+  --fx-bottom: var(--fx-top);
+  --fx-edge: var(--fx-top);
+  --fx-on-top: var(--simple-ink);
+  --fx-on-bottom: var(--simple-ink);
+  --fx-on-edge: var(--simple-ink);
+  --fx-glow: transparent;
+  --fx-count-on: var(--simple-ink);
+
+  --readout-text: var(--simple-ink);
+  --readout-label: var(--simple-label);
+}
+
+/* 立体感をなくし、押したときは沈み込まずに色だけ変える */
+[data-theme^='simple'] .bt,
+[data-theme^='simple'] .fx {
   box-shadow: none;
   transform: none;
 }
 
-[data-theme='simple'] .bt-on,
-[data-theme='simple'] .fx-on {
-  box-shadow: 0 0 12px var(--bt-glow), 0 0 28px rgba(255, 255, 255, 0.3);
+[data-theme^='simple'] .bt-on,
+[data-theme^='simple'] .fx-on {
+  box-shadow: var(--simple-on-shadow);
 }
 
-[data-theme='simple'] .vol-ring {
+[data-theme^='simple'] .vol-ring {
   padding: 3px;
-  background: #8a8a8a;
+  background: var(--simple-ring);
   box-shadow: none;
 }
 
-[data-theme='simple'] .vol-active .vol-ring {
-  background: #ffffff;
+[data-theme^='simple'] .vol-active .vol-ring {
+  background: var(--simple-ink);
   box-shadow: none;
 }
 
-[data-theme='simple'] .vol-knob {
-  background: #000000;
+[data-theme^='simple'] .vol-knob {
+  background: var(--simple-knob);
   box-shadow: none;
 }
 
-[data-theme='simple'] .vol-indicator {
+[data-theme^='simple'] .vol-indicator {
   box-shadow: none;
 }
 
-[data-theme='simple'] .vol-label {
-  color: #9a9a9a;
+[data-theme^='simple'] .vol-label {
+  color: var(--simple-label);
 }
 
-[data-theme='simple'] .total,
-[data-theme='simple'] .count {
+[data-theme^='simple'] .total,
+[data-theme^='simple'] .count {
   box-shadow: none;
   font-weight: 700;
 }
 
-[data-theme='simple'] .total-value {
+[data-theme^='simple'] .total-value {
   font-weight: 700;
   font-size: 32px;
   text-shadow: none;
 }
 
-[data-theme='simple'] .count {
+[data-theme^='simple'] .count {
   font-size: 15px;
 }
 
-[data-theme='simple'] .key-on .count {
+[data-theme^='simple'] .key-on .count {
   text-shadow: none;
 }
 
-[data-theme='simple'] .theme-option {
-  border: 1px solid #444444;
+[data-theme^='simple'] .theme-option {
+  border: 1px solid var(--simple-switch-edge);
 }
