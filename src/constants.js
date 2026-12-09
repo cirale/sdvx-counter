@@ -19,10 +19,10 @@ export const PREFERRED_GAMEPAD_ID = 'F2 eAcloud';
 
 // 見た目のテーマ (index.css の [data-theme] と対応)
 export const THEMES = [
-  { id: 'classic', label: 'CLASSIC' },
-  { id: 'pop', label: 'POP' },
+  { id: 'eg', label: 'EG' },
+  { id: 'vw', label: 'VW' },
 ];
-export const DEFAULT_THEME = 'classic';
+export const DEFAULT_THEME = 'eg';
 
 // ポーリング間隔 (120Hz)
 export const POLL_INTERVAL_MS = 1000 / 120;

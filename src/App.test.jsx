@@ -89,33 +89,33 @@ test('stops polling after unmount', () => {
   expect(vi.getTimerCount()).toBe(0);
 });
 
-test('uses the classic theme by default and switches to pop', () => {
+test('uses the EG theme by default and switches to VW', () => {
   render(<SDVX />);
-  expect(document.documentElement.dataset.theme).toBe('classic');
-  expect(screen.getByRole('button', { name: 'CLASSIC' })).toHaveAttribute('aria-pressed', 'true');
+  expect(document.documentElement.dataset.theme).toBe('eg');
+  expect(screen.getByRole('button', { name: 'EG' })).toHaveAttribute('aria-pressed', 'true');
 
-  fireEvent.click(screen.getByRole('button', { name: 'POP' }));
+  fireEvent.click(screen.getByRole('button', { name: 'VW' }));
 
-  expect(document.documentElement.dataset.theme).toBe('pop');
-  expect(screen.getByRole('button', { name: 'POP' })).toHaveAttribute('aria-pressed', 'true');
-  expect(localStorage.getItem('sdvx-counter:theme')).toBe('pop');
+  expect(document.documentElement.dataset.theme).toBe('vw');
+  expect(screen.getByRole('button', { name: 'VW' })).toHaveAttribute('aria-pressed', 'true');
+  expect(localStorage.getItem('sdvx-counter:theme')).toBe('vw');
 });
 
 test('restores the saved theme', () => {
-  localStorage.setItem('sdvx-counter:theme', 'pop');
+  localStorage.setItem('sdvx-counter:theme', 'vw');
   render(<SDVX />);
-  expect(document.documentElement.dataset.theme).toBe('pop');
+  expect(document.documentElement.dataset.theme).toBe('vw');
 });
 
 test('?theme= in the URL takes priority over the saved theme', () => {
-  localStorage.setItem('sdvx-counter:theme', 'pop');
-  window.history.replaceState(null, '', '/?theme=classic');
+  localStorage.setItem('sdvx-counter:theme', 'vw');
+  window.history.replaceState(null, '', '/?theme=eg');
   render(<SDVX />);
-  expect(document.documentElement.dataset.theme).toBe('classic');
+  expect(document.documentElement.dataset.theme).toBe('eg');
 });
 
 test('ignores an unknown theme name', () => {
   window.history.replaceState(null, '', '/?theme=unknown');
   render(<SDVX />);
-  expect(document.documentElement.dataset.theme).toBe('classic');
+  expect(document.documentElement.dataset.theme).toBe('eg');
 });
