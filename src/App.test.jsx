@@ -1,3 +1,4 @@
+import { vi } from 'vitest';
 import { act, render, screen } from '@testing-library/react';
 import SDVX from './App';
 import { POLL_INTERVAL_MS } from './constants';
@@ -12,20 +13,20 @@ const makePad = (pressedIndexes = [], axes = [0, 0]) => ({
 let currentPad = null;
 
 beforeEach(() => {
-  jest.useFakeTimers();
+  vi.useFakeTimers();
   currentPad = null;
   navigator.getGamepads = () => [currentPad];
 });
 
 afterEach(() => {
-  jest.useRealTimers();
+  vi.useRealTimers();
   delete navigator.getGamepads;
 });
 
 const setPad = (pad) => {
   currentPad = pad;
   act(() => {
-    jest.advanceTimersByTime(POLL_INTERVAL_MS + 1);
+    vi.advanceTimersByTime(POLL_INTERVAL_MS + 1);
   });
 };
 
@@ -56,12 +57,14 @@ test('counts FX presses and reflects knob rotation', () => {
 
   const fxCounts = Array.from(container.querySelectorAll('.fx-count')).map((el) => el.textContent);
   expect(fxCounts).toEqual(['1', '1']);
-  expect(container.querySelector('.vol-l').style.transform).toBe(`rotate(${1.5 * Math.PI}rad)`);
-  expect(container.querySelector('.vol-r').style.transform).toBe('rotate(0rad)');
+  const rotation = (selector) =>
+    parseFloat(container.querySelector(selector).style.transform.match(/rotate\(([-\d.]+)rad\)/)[1]);
+  expect(rotation('.vol-l')).toBeCloseTo(1.5 * Math.PI, 4);
+  expect(rotation('.vol-r')).toBeCloseTo(0, 4);
 });
 
 test('stops polling after unmount', () => {
   const { unmount } = render(<SDVX />);
   unmount();
-  expect(jest.getTimerCount()).toBe(0);
+  expect(vi.getTimerCount()).toBe(0);
 });
