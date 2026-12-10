@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { AXES, BUTTONS, POLL_INTERVAL_MS, PREFERRED_GAMEPAD_ID } from '../constants';
+import { countDay, emptyCounts, loadCounts, saveCounts } from './countStorage';
 
 const mapButtons = (fn) =>
   Object.fromEntries(BUTTONS.map((b) => [b.key, fn(b)]));
 
 const initialPressed = () => mapButtons(() => false);
-const initialCounts = () => mapButtons(() => 0);
 const initialAxes = () => ({ VOL_L: 0, VOL_R: 0 });
 
 // 優先IDのコントローラがあればそれを、なければ最後に見つかったものを使う
@@ -20,15 +20,30 @@ const findGamepad = () => {
 
 /**
  * ゲームパッドを一定間隔でポーリングし、ボタンの押下状態・打鍵数・つまみの値を返す。
+ * 打鍵数はブラウザに保存され、毎日決まった時刻 (COUNT_RESET_HOUR) に 0 に戻る。
  */
 export default function useGamepad() {
+  const dayRef = useRef(null);
+  if (dayRef.current === null) dayRef.current = countDay();
+
   const [pressed, setPressed] = useState(initialPressed);
-  const [counts, setCounts] = useState(initialCounts);
+  const [counts, setCounts] = useState(() => loadCounts(dayRef.current));
   const [axes, setAxes] = useState(initialAxes);
   const prevPressed = useRef(initialPressed());
 
   useEffect(() => {
+    saveCounts(dayRef.current, counts);
+  }, [counts]);
+
+  useEffect(() => {
     const poll = () => {
+      // ページを開いたままリセット時刻を過ぎたら 0 に戻す
+      const today = countDay();
+      if (today !== dayRef.current) {
+        dayRef.current = today;
+        setCounts(emptyCounts());
+      }
+
       const pad = findGamepad();
       if (!pad) return;
 

@@ -26,5 +26,8 @@ export const THEMES = [
 ];
 export const DEFAULT_THEME = 'eg';
 
+// 打鍵数を毎日リセットする時刻 (ローカル時刻の時)
+export const COUNT_RESET_HOUR = 5;
+
 // ポーリング間隔 (120Hz)
 export const POLL_INTERVAL_MS = 1000 / 120;

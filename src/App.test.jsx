@@ -89,6 +89,53 @@ test('stops polling after unmount', () => {
   expect(vi.getTimerCount()).toBe(0);
 });
 
+test('keeps counts after reloading on the same day', () => {
+  vi.setSystemTime(new Date(2026, 11, 10, 22, 0));
+  const first = render(<SDVX />);
+  setPad(makePad([1]));
+  setPad(makePad([]));
+  setPad(makePad([5]));
+  first.unmount();
+
+  vi.setSystemTime(new Date(2026, 11, 11, 4, 59)); // 翌日の 4:59 はまだ同じ日
+  const { container } = render(<SDVX />);
+  expect(totalOf(container)).toBe('2');
+  expect(container.querySelector('.bt-count')).toHaveTextContent('1');
+});
+
+test('resets counts saved before 5:00 when reopened after 5:00', () => {
+  vi.setSystemTime(new Date(2026, 11, 11, 4, 59));
+  const first = render(<SDVX />);
+  setPad(makePad([1]));
+  first.unmount();
+
+  vi.setSystemTime(new Date(2026, 11, 11, 5, 0));
+  const { container } = render(<SDVX />);
+  expect(totalOf(container)).toBe('0');
+});
+
+test('resets counts at 5:00 while the page stays open', () => {
+  vi.setSystemTime(new Date(2026, 11, 11, 4, 59, 59));
+  const { container } = render(<SDVX />);
+  setPad(makePad([1]));
+  setPad(makePad([]));
+  expect(totalOf(container)).toBe('1');
+
+  act(() => {
+    vi.advanceTimersByTime(1000); // 5:00:00 を過ぎる
+  });
+  expect(totalOf(container)).toBe('0');
+
+  setPad(makePad([2]));
+  expect(totalOf(container)).toBe('1');
+});
+
+test('ignores broken saved counts', () => {
+  localStorage.setItem('sdvx-counter:counts', '{broken');
+  const { container } = render(<SDVX />);
+  expect(totalOf(container)).toBe('0');
+});
+
 test('uses the EG theme by default and switches to VW', () => {
   render(<SDVX />);
   expect(document.documentElement.dataset.theme).toBe('eg');
