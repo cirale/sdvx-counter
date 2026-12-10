@@ -29,5 +29,6 @@ export const DEFAULT_THEME = 'eg';
 // 打鍵数を毎日リセットする時刻 (ローカル時刻の時)
 export const COUNT_RESET_HOUR = 5;
 
-// ポーリング間隔 (120Hz)
-export const POLL_INTERVAL_MS = 1000 / 120;
+// ポーリング間隔 (4ms = 約250Hz)
+// Chrome / Firefox はコントローラーの値を 4ms ごとに更新するので、それに合わせる
+export const POLL_INTERVAL_MS = 4;
