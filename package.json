@@ -3,7 +3,6 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "homepage": "https://cirale.github.io/sdvx-counter",
   "scripts": {
     "dev": "vite",
     "start": "vite",
