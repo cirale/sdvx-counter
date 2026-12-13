@@ -126,7 +126,29 @@ body {
 .total-value {
   font: 700 28px/1.1 var(--digits);
   font-variant-numeric: tabular-nums;
+  text-align: center;
   text-shadow: 0 0 8px var(--readout-glow);
+}
+
+/*
+ * 桁が増えても枠の幅が変わらないよう、最初から合計は6桁・個別は5桁ぶんの幅を確保する。
+ * 一番幅の広い数字 "8" を並べた見えない行 (高さ 0) を置き、枠の幅をその行に合わせる。
+ * フォントの幅に依存しないので、どのテーマでも同じように効く。
+ */
+.total-value::after,
+.count::after {
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.total-value::after {
+  content: '888888';
+}
+
+.count::after {
+  content: '88888';
 }
 
 /* ---------- ボタン ---------- */
